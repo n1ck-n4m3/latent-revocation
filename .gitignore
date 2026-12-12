@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+revoke/results/*.jsonl
+repro/results/main/*.json
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+.DS_Store

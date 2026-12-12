@@ -1,0 +1,11 @@
+latent-revocation
+Copyright 2026 Qize Zhang
+
+This project includes text copied from the following Apache-2.0 licensed projects:
+
+- LatentMAS (https://github.com/Gen-Verse/LatentMAS): the benign planner, critic, refiner
+  and judger prompts in revoke/prompts.py, and the latent-thought realignment convention
+  re-implemented in revoke/core.py.
+- Out of Sight, Not Out of Mind: Unveiling Latent Attack in Latent-based Multi-Agent Systems
+  (https://github.com/mnmn-f/Out-of-Sight-LatentAttack): the misinformation-injection attack
+  template in revoke/prompts.py.

@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 72.93it/s]
+0 mine 18 240 | ref 18 350 | same text: False
+1 mine 3 291 | ref 3 290 | same text: True
+2 mine 70000 715 | ref 70000 714 | same text: True
+3 mine 540 338 | ref 540 337 | same text: True

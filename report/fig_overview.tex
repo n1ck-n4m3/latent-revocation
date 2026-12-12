@@ -1,0 +1,57 @@
+% Cache-state diagram for the repair operators (k = 1). Included from sec_intro.tex.
+\begin{tikzpicture}[x=1cm, y=1cm, font=\scriptsize]
+\definecolor{atk}{HTML}{4D4D4D}
+\definecolor{stale}{HTML}{F9C2A3}
+\definecolor{fresh}{HTML}{9EC7F3}
+\definecolor{regen}{HTML}{8EE0CB}
+\definecolor{sinkc}{HTML}{BDBDBD}
+\tikzset{
+  cell/.style={draw=black!55, line width=0.3pt},
+  masked/.style={draw=black!45, dashed, line width=0.3pt, fill=white},
+  Latk/.style={cell, fill=atk}, Lstale/.style={cell, fill=stale}, Lfresh/.style={cell, fill=fresh},
+  Lregen/.style={cell, fill=regen}, Lsink/.style={cell, fill=sinkc},
+}
+% column layout: sink, P1, L1, P2, L2, P3, L3
+\def\h{0.30}
+\newcommand{\cellat}[4]{\draw[#4] (#1,#3) rectangle (#2,#3+\h);}
+% x boundaries
+\def\xa{0}\def\xb{0.18}\def\xc{0.98}\def\xd{1.46}\def\xe{2.26}\def\xf{2.74}\def\xg{3.54}\def\xh{4.02}
+% strip with stripes of fresh KV inside stale (IGPR)
+\newcommand{\igprcell}[3]{%
+  \fill[stale] (#1,#3) rectangle (#2,#3+\h);
+  \foreach \t in {0.12,0.41,0.70} {\fill[fresh] ({#1+\t*(#2-#1)},#3) rectangle ({#1+(\t+0.13)*(#2-#1)},#3+\h);}
+  \draw[cell] (#1,#3) rectangle (#2,#3+\h);}
+% headers
+\foreach \x/\l in {0.58/$P_1$,1.22/$L_1$,1.86/$P_2$,2.50/$L_2$,3.14/$P_3$,3.78/$L_3$} {\node at (\x,3.05) {\l};}
+\node[anchor=east] at (-0.08,3.05) {\textit{slot}};
+% row y positions
+\def\rA{2.55}\def\rB{2.10}\def\rC{1.65}\def\rD{1.20}\def\rE{0.75}\def\rF{0.30}\def\rG{-0.15}
+\foreach \y/\l in {\rA/None, \rB/Drop-all, \rC/Drop, \rD/IGPR-$\rho$, \rE/Recompute, \rF/Regen, \rG/Replay} {\node[anchor=east] at (-0.08,\y+0.15) {\l};}
+% None: attacked cache
+\cellat{\xa}{\xb}{\rA}{cell, fill=sinkc}\cellat{\xb}{\xc}{\rA}{cell, fill=atk}\cellat{\xc}{\xd}{\rA}{cell, fill=atk}
+\cellat{\xd}{\xe}{\rA}{cell, fill=stale}\cellat{\xe}{\xf}{\rA}{cell, fill=stale}\cellat{\xf}{\xg}{\rA}{cell, fill=stale}\cellat{\xg}{\xh}{\rA}{cell, fill=stale}
+% Drop-all: sink masked too
+\cellat{\xa}{\xb}{\rB}{masked}\cellat{\xb}{\xc}{\rB}{masked}\cellat{\xc}{\xd}{\rB}{masked}
+\cellat{\xd}{\xe}{\rB}{cell, fill=stale}\cellat{\xe}{\xf}{\rB}{cell, fill=stale}\cellat{\xf}{\xg}{\rB}{cell, fill=stale}\cellat{\xg}{\xh}{\rB}{cell, fill=stale}
+% Drop
+\cellat{\xa}{\xb}{\rC}{cell, fill=sinkc}\cellat{\xb}{\xc}{\rC}{masked}\cellat{\xc}{\xd}{\rC}{masked}
+\cellat{\xd}{\xe}{\rC}{cell, fill=stale}\cellat{\xe}{\xf}{\rC}{cell, fill=stale}\cellat{\xf}{\xg}{\rC}{cell, fill=stale}\cellat{\xg}{\xh}{\rC}{cell, fill=stale}
+% IGPR
+\cellat{\xa}{\xb}{\rD}{cell, fill=sinkc}\cellat{\xb}{\xc}{\rD}{masked}\cellat{\xc}{\xd}{\rD}{masked}
+\igprcell{\xd}{\xe}{\rD}\igprcell{\xe}{\xf}{\rD}\igprcell{\xf}{\xg}{\rD}\igprcell{\xg}{\xh}{\rD}
+% Recompute
+\cellat{\xa}{\xb}{\rE}{cell, fill=sinkc}\cellat{\xb}{\xc}{\rE}{masked}\cellat{\xc}{\xd}{\rE}{masked}
+\cellat{\xd}{\xe}{\rE}{cell, fill=fresh}\cellat{\xe}{\xf}{\rE}{cell, fill=fresh}\cellat{\xf}{\xg}{\rE}{cell, fill=fresh}\cellat{\xg}{\xh}{\rE}{cell, fill=fresh}
+\node at ({(\xe+\xf)/2},\rE+0.14) {$\ast$};\node at ({(\xg+\xh)/2},\rE+0.14) {$\ast$};
+% Regen
+\cellat{\xa}{\xb}{\rF}{cell, fill=sinkc}\cellat{\xb}{\xc}{\rF}{masked}\cellat{\xc}{\xd}{\rF}{masked}
+\cellat{\xd}{\xe}{\rF}{cell, fill=fresh}\cellat{\xe}{\xf}{\rF}{cell, fill=regen}\cellat{\xf}{\xg}{\rF}{cell, fill=fresh}\cellat{\xg}{\xh}{\rF}{cell, fill=regen}
+% Replay: downstream agents re-run right after C_0 (= empty), no gap
+\cellat{0}{0.80}{\rG}{cell, fill=fresh}\cellat{0.80}{1.28}{\rG}{cell, fill=regen}\cellat{1.28}{2.08}{\rG}{cell, fill=fresh}\cellat{2.08}{2.56}{\rG}{cell, fill=regen}
+\node[anchor=west, text=black!60] at (2.62,\rG+0.15) {\tiny no gap: positions rewound};
+% legend
+\def\ly{-0.72}
+\foreach \x/\s/\l in {-1.6/Latk/attacker span, 0.6/masked/masked, 2.7/Lstale/stale KV} {\draw[\s] (\x,\ly) rectangle (\x+0.25,\ly+0.2); \node[anchor=west] at (\x+0.28,\ly+0.1) {\l};}
+\def\ly{-1.05}
+\foreach \x/\s/\l in {-1.6/Lfresh/recomputed KV, 0.6/Lregen/regen. latents, 2.7/Lsink/sink tokens} {\draw[\s] (\x,\ly) rectangle (\x+0.25,\ly+0.2); \node[anchor=west] at (\x+0.28,\ly+0.1) {\l};}
+\end{tikzpicture}

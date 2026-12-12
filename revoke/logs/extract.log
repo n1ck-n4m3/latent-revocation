@@ -1,0 +1,12 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 57.71it/s]
+extract 16/128
+extract 32/128
+extract 48/128
+extract 64/128
+extract 80/128
+extract 96/128
+extract 112/128
+extract 128/128
+k1 norm 0.17419390380382538 target_norm 1.0986614227294922
+k2 norm 0.08398140966892242 target_norm 1.0986614227294922
+k3 norm 0.05678756907582283 target_norm 1.0986614227294922

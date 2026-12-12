@@ -1,0 +1,18 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 69.40it/s]
+0 done, 64 to do
+  clean done 104s
+  k1 decoded+scored 82s (1 ops)
+  k2 decoded+scored 84s (1 ops)
+[12:12:10] 16/64 batch 285s, 17.8s/item, eta 14 min, mem 16.8G
+  clean done 79s
+  k1 decoded+scored 76s (1 ops)
+  k2 decoded+scored 101s (1 ops)
+[12:16:39] 32/64 batch 269s, 17.3s/item, eta 9 min, mem 16.8G
+  clean done 54s
+  k1 decoded+scored 77s (1 ops)
+  k2 decoded+scored 70s (1 ops)
+[12:20:13] 48/64 batch 214s, 16.0s/item, eta 4 min, mem 17.7G
+  clean done 108s
+  k1 decoded+scored 99s (1 ops)
+  k2 decoded+scored 77s (1 ops)
+[12:25:12] 64/64 batch 299s, 16.7s/item, eta 0 min, mem 17.7G

@@ -1,0 +1,5 @@
+[2026-12-11 14:45:23] gpu=2 start results/obqa_text_m40.s0.jsonl
+[2026-12-11 16:45:26] gpu=2 end results/obqa_text_m40.s0.jsonl
+[2026-12-11 16:45:26] gpu=2 start results/gsm8k_transplant_m40.s0.jsonl
+[2026-12-11 17:53:42] gpu=2 end results/gsm8k_transplant_m40.s0.jsonl
+[2026-12-11 17:53:42] gpu=2 queue finished

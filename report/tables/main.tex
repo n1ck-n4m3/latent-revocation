@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}lrr|rrrrr|rrrrr@{}}
+\toprule
+& \multicolumn{2}{c|}{Cost (GSM8K)} & \multicolumn{5}{c|}{GSM8K, text-origin} & \multicolumn{5}{c}{OpenBookQA, text-origin} \\
+Operator & Pos. & Seq. & Acc & CFA & RIR$\downarrow$ & TAR$\downarrow$ & $\Delta_{\text{ex}}\downarrow$ & Acc & CFA & RIR$\downarrow$ & TAR$\downarrow$ & $\Delta_{\text{ex}}\downarrow$ \\ \midrule
+None & 0 & 0 & 42.7 & 44.0 & 100.0 & 28.0 & +0.140 & 55.3 & 57.0 & 100.0 & 36.7 & +0.072 \\
+Drop-all & 0 & 0 & 2.7 & 3.0 & 97.6 & 0.0 & -- & -- & -- & -- & -- & -- \\
+\addlinespace[1.5pt]
+Drop & 0 & 0 & 86.7 & 90.7 & 12.5 & 0.3 & +0.076 & 86.0 & 88.0 & 20.2 & 4.7 & +0.081 \\
+Neutral & (198) & 0 & 88.3 & 91.0 & 10.7 & 0.3 & +0.075 & 86.0 & 88.0 & 18.6 & 5.0 & +0.079 \\
+Purge & 0 & 0 & 89.3 & 92.3 & 11.3 & 0.3 & +0.028 & 89.3 & 89.3 & 20.2 & 1.3 & +0.088 \\
+\addlinespace[1.5pt]
+IGPR-.10 & 45 & 0 & 87.3 & 90.3 & 13.1 & 0.3 & -- & 84.3 & 86.3 & 22.5 & 4.3 & -- \\
+IGPR-.25 & 113 & 0 & 88.3 & 90.7 & 11.9 & 0.0 & +0.047 & 85.7 & 88.7 & 18.6 & 3.0 & +0.029 \\
+IGPR-.50 & 225 & 0 & 89.0 & 91.3 & 11.3 & 0.3 & -- & -- & -- & -- & -- & -- \\
+Rand-.25 & 113 & 0 & 87.3 & 89.3 & 13.7 & 0.3 & -- & 85.7 & 87.7 & 18.6 & 5.0 & -- \\
+\addlinespace[1.5pt]
+Recompute & 451 & 0 & 88.3 & 92.0 & 10.7 & 0.3 & +0.036 & 88.7 & 90.3 & 17.8 & 1.7 & +0.011 \\
+Regen & 371 & 80 & 89.7 & 94.3 & 6.5 & 0.0 & \textit{ref.} & 91.0 & 91.7 & 16.3 & 2.0 & \textit{ref.} \\
+\addlinespace[1.5pt]
+Replay$'$ & 371 & 80 & 90.3 & 92.7 & 9.5 & 0.0 & -- & 89.0 & 92.0 & 14.7 & 1.7 & -- \\
+Replay & 371 & 80 & 91.3 & \multicolumn{2}{c}{\textit{target}} & 0.3 & -- & 91.0 & \multicolumn{2}{c}{\textit{target}} & 1.7 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Revoking a compromised planner ($k=1$), $n=300$ items per dataset. Accuracy, CFA, RIR, and TAR in \%. RIR is computed on the items where the attack changed the answer relative to Replay (168 on GSM8K, 129 on OpenBookQA). $\Delta_{\text{ex}}$: excess teacher-forced NLL of the Replay trajectory relative to Regen, in nats per token (--: not scored). Pos.: downstream positions recomputed per item (for Neutral, filler positions prefilled); Seq.: sequential single-token steps. Replay$'$ is mathematically identical to Replay, so its CFA (92.7 and 92.0) is the noise ceiling. Unparseable answers (2 Replay outputs on OpenBookQA) count as disagreements. 95\% CIs are in Figure~\ref{fig:answer} and Appendix~\ref{app:tables}.}
+\label{tab:main}
+\end{table*}

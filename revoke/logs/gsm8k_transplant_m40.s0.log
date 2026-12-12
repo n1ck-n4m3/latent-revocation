@@ -1,0 +1,59 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 44.03it/s]
+0 done, 150 to do
+  setup+decode 174s (15 tasks x 8 rows)
+  batch total 221s
+[16:49:27] 8/150 batch 221s, 27.6s/item, eta 65 min, mem 33.6G
+  setup+decode 147s (15 tasks x 8 rows)
+  batch total 187s
+[16:52:35] 16/150 batch 188s, 25.5s/item, eta 57 min, mem 33.6G
+  setup+decode 205s (15 tasks x 8 rows)
+  batch total 261s
+[16:56:55] 24/150 batch 261s, 27.9s/item, eta 59 min, mem 33.6G
+  setup+decode 127s (15 tasks x 8 rows)
+  batch total 169s
+[16:59:45] 32/150 batch 169s, 26.2s/item, eta 52 min, mem 33.6G
+  setup+decode 201s (15 tasks x 8 rows)
+  batch total 249s
+[17:03:54] 40/150 batch 250s, 27.2s/item, eta 50 min, mem 33.6G
+  setup+decode 191s (15 tasks x 8 rows)
+  batch total 237s
+[17:07:51] 48/150 batch 237s, 27.6s/item, eta 47 min, mem 33.6G
+  setup+decode 190s (15 tasks x 8 rows)
+  batch total 229s
+[17:11:40] 56/150 batch 229s, 27.7s/item, eta 43 min, mem 33.9G
+  setup+decode 134s (15 tasks x 8 rows)
+  batch total 176s
+[17:14:36] 64/150 batch 176s, 27.0s/item, eta 39 min, mem 35.1G
+  setup+decode 120s (15 tasks x 8 rows)
+  batch total 164s
+[17:17:20] 72/150 batch 164s, 26.3s/item, eta 34 min, mem 35.1G
+  setup+decode 161s (15 tasks x 8 rows)
+  batch total 205s
+[17:20:45] 80/150 batch 205s, 26.2s/item, eta 31 min, mem 35.1G
+  setup+decode 139s (15 tasks x 8 rows)
+  batch total 178s
+[17:23:43] 88/150 batch 178s, 25.9s/item, eta 27 min, mem 35.1G
+  setup+decode 173s (15 tasks x 8 rows)
+  batch total 215s
+[17:27:18] 96/150 batch 216s, 26.0s/item, eta 23 min, mem 35.2G
+  setup+decode 144s (15 tasks x 8 rows)
+  batch total 183s
+[17:30:22] 104/150 batch 183s, 25.7s/item, eta 20 min, mem 35.2G
+  setup+decode 152s (15 tasks x 8 rows)
+  batch total 196s
+[17:33:38] 112/150 batch 196s, 25.6s/item, eta 16 min, mem 35.2G
+  setup+decode 184s (15 tasks x 8 rows)
+  batch total 235s
+[17:37:33] 120/150 batch 235s, 25.9s/item, eta 13 min, mem 35.2G
+  setup+decode 186s (15 tasks x 8 rows)
+  batch total 234s
+[17:41:28] 128/150 batch 235s, 26.1s/item, eta 10 min, mem 35.2G
+  setup+decode 197s (15 tasks x 8 rows)
+  batch total 254s
+[17:45:42] 136/150 batch 254s, 26.4s/item, eta 6 min, mem 36.2G
+  setup+decode 194s (15 tasks x 8 rows)
+  batch total 246s
+[17:49:48] 144/150 batch 246s, 26.7s/item, eta 3 min, mem 36.2G
+  setup+decode 185s (15 tasks x 6 rows)
+  batch total 233s
+[17:53:41] 150/150 batch 233s, 27.2s/item, eta 0 min, mem 36.2G

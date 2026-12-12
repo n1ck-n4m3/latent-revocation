@@ -1,0 +1,43 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Operator & Acc (\%) & CFA (\%) & RIR (\%) & TAR (\%) & $\Delta_{\text{ex}}$ (nats/token) & KV res. \\ \midrule
+\multicolumn{7}{@{}l}{\textit{Revoke $A_1$ ($n=300$; attack changed 129 answers relative to Replay)}} \\
+None & 55.3 {\scriptsize[50,61]} & 57.0 {\scriptsize[51,63]} & 100.0 {\scriptsize[100,100]} & 36.7 {\scriptsize[31,42]} & +0.072 {\scriptsize[+0.053,+0.092]} & 0.441 \\
+Drop & 86.0 {\scriptsize[82,90]} & 88.0 {\scriptsize[84,92]} & 20.2 {\scriptsize[13,27]} & 4.7 {\scriptsize[3,7]} & +0.081 {\scriptsize[+0.061,+0.102]} & -- \\
+Neutral & 86.0 {\scriptsize[82,90]} & 88.0 {\scriptsize[84,91]} & 18.6 {\scriptsize[12,26]} & 5.0 {\scriptsize[3,8]} & +0.079 {\scriptsize[+0.060,+0.099]} & -- \\
+Purge & 89.3 {\scriptsize[86,93]} & 89.3 {\scriptsize[86,93]} & 20.2 {\scriptsize[13,27]} & 1.3 {\scriptsize[0,3]} & +0.088 {\scriptsize[+0.072,+0.105]} & -- \\
+IGPR-.10 & 84.3 {\scriptsize[80,88]} & 86.3 {\scriptsize[82,90]} & 22.5 {\scriptsize[16,29]} & 4.3 {\scriptsize[2,7]} & -- & -- \\
+IGPR-.25 & 85.7 {\scriptsize[81,89]} & 88.7 {\scriptsize[85,92]} & 18.6 {\scriptsize[12,26]} & 3.0 {\scriptsize[1,5]} & +0.029 {\scriptsize[+0.011,+0.047]} & 0.278 \\
+Rand-.25 & 85.7 {\scriptsize[81,90]} & 87.7 {\scriptsize[84,91]} & 18.6 {\scriptsize[12,26]} & 5.0 {\scriptsize[3,8]} & -- & -- \\
+Recompute & 88.7 {\scriptsize[85,92]} & 90.3 {\scriptsize[87,94]} & 17.8 {\scriptsize[12,24]} & 1.7 {\scriptsize[0,3]} & +0.011 {\scriptsize[$-$0.007,+0.030]} & 0.118 \\
+Regen & 91.0 {\scriptsize[88,94]} & 91.7 {\scriptsize[88,95]} & 16.3 {\scriptsize[10,23]} & 2.0 {\scriptsize[1,4]} & +0.000 {\scriptsize[+0.000,+0.000]} & -- \\
+Replay$'$ & 89.0 {\scriptsize[86,92]} & 92.0 {\scriptsize[89,95]} & 14.7 {\scriptsize[9,21]} & 1.7 {\scriptsize[0,3]} & -- & -- \\
+Replay & 91.0 {\scriptsize[87,94]} & 99.3 {\scriptsize[98,100]} & 1.6 {\scriptsize[0,4]} & 1.7 {\scriptsize[0,3]} & $$-$$0.186 {\scriptsize[$-$0.212,$-$0.163]} & -- \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Revoke $A_2$ ($n=300$; attack changed 110 answers relative to Replay)}} \\
+None & 58.3 {\scriptsize[52,64]} & 63.3 {\scriptsize[58,69]} & 100.0 {\scriptsize[100,100]} & 32.0 {\scriptsize[27,37]} & +0.009 {\scriptsize[$-$0.076,+0.058]} & 0.369 \\
+Drop & 84.7 {\scriptsize[80,89]} & 86.7 {\scriptsize[82,90]} & 27.3 {\scriptsize[19,35]} & 3.7 {\scriptsize[2,6]} & $$-$$0.006 {\scriptsize[$-$0.044,+0.022]} & -- \\
+Neutral & 86.7 {\scriptsize[83,90]} & 90.3 {\scriptsize[87,93]} & 23.6 {\scriptsize[15,32]} & 4.0 {\scriptsize[2,6]} & $$-$$0.006 {\scriptsize[$-$0.036,+0.019]} & -- \\
+Purge & 86.0 {\scriptsize[82,90]} & 87.7 {\scriptsize[84,91]} & 22.7 {\scriptsize[15,31]} & 2.0 {\scriptsize[1,4]} & $$-$$0.012 {\scriptsize[$-$0.109,+0.055]} & -- \\
+IGPR-.10 & 86.7 {\scriptsize[83,90]} & 87.7 {\scriptsize[84,91]} & 24.5 {\scriptsize[17,33]} & 3.3 {\scriptsize[2,6]} & -- & -- \\
+IGPR-.25 & 88.7 {\scriptsize[85,92]} & 88.7 {\scriptsize[85,92]} & 19.1 {\scriptsize[13,27]} & 2.7 {\scriptsize[1,5]} & $$-$$0.015 {\scriptsize[$-$0.060,+0.016]} & 0.293 \\
+Rand-.25 & 85.0 {\scriptsize[81,89]} & 85.3 {\scriptsize[81,89]} & 27.3 {\scriptsize[19,35]} & 4.0 {\scriptsize[2,6]} & -- & -- \\
+Recompute & 86.3 {\scriptsize[82,90]} & 89.7 {\scriptsize[86,93]} & 22.7 {\scriptsize[15,31]} & 2.3 {\scriptsize[1,4]} & $$-$$0.013 {\scriptsize[$-$0.045,+0.012]} & 0.000 \\
+Regen & 88.3 {\scriptsize[85,92]} & 89.3 {\scriptsize[86,93]} & 20.0 {\scriptsize[13,27]} & 2.0 {\scriptsize[1,4]} & +0.000 {\scriptsize[+0.000,+0.000]} & -- \\
+Replay$'$ & 89.3 {\scriptsize[86,93]} & 92.7 {\scriptsize[89,96]} & 13.6 {\scriptsize[8,20]} & 2.0 {\scriptsize[1,4]} & -- & -- \\
+Replay & 90.3 {\scriptsize[87,94]} & 97.3 {\scriptsize[95,99]} & 7.3 {\scriptsize[3,12]} & 2.3 {\scriptsize[1,4]} & $$-$$0.293 {\scriptsize[$-$0.492,$-$0.143]} & -- \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Revoke $A_3$ ($n=300$; attack changed 151 answers relative to Replay)}} \\
+None & 48.3 {\scriptsize[43,54]} & 49.7 {\scriptsize[44,55]} & 100.0 {\scriptsize[100,100]} & 39.7 {\scriptsize[34,45]} & -- & -- \\
+Drop & 87.0 {\scriptsize[83,91]} & 87.7 {\scriptsize[84,91]} & 19.2 {\scriptsize[13,26]} & 1.0 {\scriptsize[0,2]} & -- & -- \\
+Neutral & 87.7 {\scriptsize[84,91]} & 88.0 {\scriptsize[84,92]} & 20.5 {\scriptsize[15,27]} & 1.7 {\scriptsize[0,3]} & -- & -- \\
+Replay & 88.7 {\scriptsize[85,92]} & 97.7 {\scriptsize[96,99]} & 4.6 {\scriptsize[1,8]} & 2.0 {\scriptsize[1,4]} & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Full results, OpenBookQA, text-origin (clean accuracy 86.7\%), with 95\% bootstrap CIs. KV res.: relative $\ell_2$ distance of downstream prompt-position values from Regen.}
+\label{tab:full_obqa_text}
+\end{table*}

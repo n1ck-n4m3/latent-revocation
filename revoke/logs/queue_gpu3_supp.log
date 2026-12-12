@@ -1,0 +1,3 @@
+[2026-12-12 15:02:29] gpu=3 start results/obqa_select_m40.jsonl
+[2026-12-12 16:02:06] gpu=3 end results/obqa_select_m40.jsonl
+[2026-12-12 16:02:06] gpu=3 queue finished

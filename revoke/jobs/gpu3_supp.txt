@@ -1,0 +1,2 @@
+# Supplementary: IGPR vs random selection at matched budgets, all scored. OpenBookQA test 0-95.
+--mode text --task openbookqa --split test --start 0 --n 96 --ks 1,2 --ops none,drop,igpr10,igpr25,igpr50,rand10,rand25,rand50,recomp,regen,cf --score_ops none,drop,igpr10,igpr25,igpr50,rand10,rand25,rand50,recomp,regen,cf --ff_ks , --out results/obqa_select_m40.jsonl

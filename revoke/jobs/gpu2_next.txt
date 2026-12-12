@@ -1,0 +1,4 @@
+# OpenBookQA test 0-299, text-origin MI attack (random wrong option as reference), two shards
+--mode text --task openbookqa --split test --start 0 --n 300 --ops none,drop,neutral,purge,igpr10,igpr25,rand25,recomp,regen,cf,cf2 --ff_ops drop,cf --shard 0/2 --out results/obqa_text_m40.s0.jsonl
+# GSM8K test 0-299, latent-origin attack: benign prompt + latent thoughts transplanted from the attacked agent
+--mode latent --latent_kind transplant --task gsm8k --split test --start 0 --n 300 --order_by ../repro/results/main/gsm8k_latent_m40.json --shard 0/2 --ks 1,2 --ops none,drop,purge,igpr25,recomp,regen,cf --direction results/dirs_gsm8k_train128.pt --out results/gsm8k_transplant_m40.s0.jsonl

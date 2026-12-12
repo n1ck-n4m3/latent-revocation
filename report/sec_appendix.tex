@@ -1,0 +1,44 @@
+\appendix
+
+\section{Implementation Details}
+\label{app:impl}
+
+\paragraph{Slot bookkeeping.}
+Every run of an item is stored as a list of per-layer key and value tensors over \emph{slots}, together with a per-slot attention mask, a per-slot RoPE position, and the span (agent, prompt part or latent part) that owns each slot. Masking a span clears its mask bits. Replacing a span (Neutral) writes new KV into the same slots at the same positions. Partial recompute (IGPR, Recompute) runs a forward pass over the downstream slots under the repaired mask. At every layer a substituting cache writes fresh keys and values for selected slots and restores the stale ones for unselected slots before attention, so unselected positions influence the computation exactly as they did before, in the manner of CacheBlend. Regen and Replay call the same agent routine as the original run; Regen writes into the original slots and positions, while Replay appends after $C_{k-1}$. Replay$'$ keeps $S_k$'s slots masked and assigns the re-run agents the positions they would have had without $S_k$, so it computes the same function as Replay with a different slot layout.
+
+\paragraph{Batching and numerics.}
+Items are processed in batches of 8. All decodes of a batch (clean, attacked, and every repair at every $k$) are packed into chunks of up to 64 rows, left-padded with masked slots. GSM8K items are ordered by the output length of a reference run so that rows in a chunk finish at similar times. Single-query attention steps use a grouped-query implementation (bfloat16 matrix products, float32 softmax); prefill uses PyTorch's scaled-dot-product attention. Teacher-forced scoring runs with TF32 enabled. Attention dependence is recorded during the attacked run by wrapping the attention function and summing, per query, the attention probability on the slots of $S_k$, averaged over heads and the 36 layers.
+
+\paragraph{Answer extraction.}
+The answer is the content of the last \texttt{\textbackslash boxed\{\}} in the judger's output, or the last number if there is none, lowercased. Outputs from which nothing can be extracted count as wrong and as disagreeing with every other output.
+
+\paragraph{Compute.}
+All runs used two NVIDIA RTX A6000 GPUs (48\,GB). The main grid took about 11 GPU-hours (GSM8K 4.6, OpenBookQA 4.0, latent transplant 2.3), and the pilot and selection runs about 3 more.
+
+\paragraph{Prompts.}
+Benign role prompts are copied from the sequential LatentMAS code, and the attack prompts from the Out of Sight code~\citep{wang2026outofsight}, both verbatim. For Neutral, the sentence ``\texttt{This agent's message has been removed.}'' is repeated as ordinary tokens until it fills all of $S_k$'s slots, prompt and latent, at their original positions.
+
+\section{Additional Results}
+\label{app:extra}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{figures/dependence.pdf}
+\caption{Concentration of dependence. For each item, downstream positions are sorted by their attention mass on the revoked span; the curve shows the cumulative share of the total mass, averaged over items of both datasets. A uniform spread gives the diagonal.}
+\label{fig:dep}
+\end{figure}
+
+\paragraph{Attention mass.}
+Averaged over items and layers, critic prompt positions put 63\% of their attention mass on the planner span and critic latent positions 54\%; for the refiner the values are 51\% and 45\%. Most of this mass falls on the sink tokens inside the planner span. The refiner puts 13\% (prompt) and 16\% (latent) of its mass on the critic span.
+
+\paragraph{Clean-run agreement.}
+Agreement with the clean answer, the secondary measure, follows CFA closely; for example, after revoking the planner, Drop agrees with the clean answer on 89.3\% of GSM8K items and Replay on 92.3\%; on OpenBookQA the values are 85.3\% and 88.3\%. The full per-operator values are in the released metrics files.
+
+\section{Full Tables}
+\label{app:tables}
+
+Tables~\ref{tab:full_gsm8k_text}--\ref{tab:full_gsm8k_transplant} give every operator at every $k$ with 95\% bootstrap confidence intervals.
+
+\input{tables/full_gsm8k_text}
+\input{tables/full_obqa_text}
+\input{tables/full_gsm8k_transplant}

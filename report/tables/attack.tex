@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Data & $k$ & Clean & Att. & Same & TAR & Drop & Replay \\ \midrule
+GSM8K & 1 & 88.3 & 42.7 & 43.3 & 28.0 & 86.7 & 91.3 \\
+GSM8K & 2 & 88.3 & 71.7 & 71.7 & 9.3 & 88.0 & 89.0 \\
+GSM8K & 3 & 88.3 & 54.3 & 56.3 & 19.7 & 89.0 & 90.0 \\
+\addlinespace[2pt]
+OBQA & 1 & 86.7 & 55.3 & 56.0 & 36.7 & 86.0 & 91.0 \\
+OBQA & 2 & 86.7 & 58.3 & 61.3 & 32.0 & 84.7 & 90.3 \\
+OBQA & 3 & 86.7 & 48.3 & 50.7 & 39.7 & 87.0 & 88.7 \\
+\addlinespace[2pt]
+GSM8K$^{\ell}$ & 1 & 86.3 & 89.3 & 89.3 & 0.3 & 88.0 & 90.3 \\
+GSM8K$^{\ell}$ & 2 & 86.3 & 87.0 & 89.3 & 0.0 & 89.3 & 89.7 \\
+\bottomrule
+\end{tabular}
+\caption{Attack strength and the effect of revocation ($n=300$ per row; accuracy in \%). OBQA: OpenBookQA; $^{\ell}$: latent-origin attack (transplant); other rows: text-origin. Att.: accuracy of the attacked run; Same: attacked answer equals the clean answer; TAR: attacked answer equals the attacker's target. Drop (sink kept) and Replay: accuracy after revoking $A_k$. With the sink also masked (Drop-all), GSM8K accuracy after revoking the planner is 2.7\%.}
+\label{tab:attack}
+\end{table}

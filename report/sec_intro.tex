@@ -1,0 +1,21 @@
+\section{Introduction}
+\label{sec:intro}
+
+Latent multi-agent systems let LLM agents collaborate without writing intermediate text. In LatentMAS~\citep{zou2026latentmas}, a planner, a critic, a refiner, and a judger share one backbone. Each non-final agent reads the accumulated KV cache, appends the KV of its own prompt and of $m$ ``latent thoughts'' (last-layer hidden states fed back as input embeddings), and passes the cache on; only the judger decodes text. What one agent tells the next is therefore a block of per-layer tensors, not a message that anyone can read or delete. Recent work shows that this channel can carry attacks that text inspection does not see~\citep{wang2026outofsight}.
+
+This project studies the step after detection. Suppose a defender learns, after the pipeline has run, that agent $A_k$ was compromised. The obvious repair is to drop $A_k$'s span from the shared cache. That is what text-MAS defenses do when they mute a flagged agent or prune its edges~\citep{wang2025gsafeguard,miao2026blindguard}. In a sequential latent pipeline, however, every downstream agent computed its own KV while attending to $A_k$'s span, so part of the attacker's influence may survive inside their states after the span itself is gone. We call this \emph{influence laundering}, and we ask three questions. \textbf{RQ1:} after the compromised span is dropped, how often does the judger's answer still differ from the answer the system would have given had $A_k$ never spoken? \textbf{RQ2:} which repairs remove the residue, and at what cost? \textbf{RQ3:} can a selective recompute, guided by how much each downstream position attended to the revoked span, approach exact replay more cheaply?
+
+We define the repair target as the removal counterfactual (exact replay of the downstream agents without $A_k$), re-implement sequential LatentMAS with explicit slot bookkeeping, and compare ten repair operators against this target (Figure~\ref{fig:overview}) on GSM8K and OpenBookQA, under text-origin attacks on each non-final agent and a latent-origin attack. Because greedy bfloat16 decoding is not bit-stable, we measure the noise floor with a second, mathematically identical replay. Our main findings:
+\begin{itemize}
+\item \textbf{Naive dropping breaks the system.} The planner's span holds the attention sink; masking all of it drops GSM8K accuracy to 2.7\%. Keeping its first four tokens, which carry no attacker content, restores 86.7\%.
+\item \textbf{Answer-level laundering is real but small.} Pooled over both datasets, Drop disagrees with exact replay on 10.7\% of planner revocations, against 7.0\% when the downstream agents are recomputed under the same mask ($p=0.002$). On OpenBookQA the attacker's option survives Drop on 14 of 300 items, against 5 under replay ($p=0.02$).
+\item \textbf{Distribution-level residue is clear.} After the planner is revoked, Drop leaves the cache 0.06--0.08 nats per token farther from the counterfactual than downstream recomputation; after the critic is revoked, the residue is indistinguishable from zero. Recomputing the quarter of downstream positions that attended most to the revoked span removes 38--64\% of it, far more than a random quarter, and one parallel recompute removes 53--86\%.
+\item \textbf{Most of the attack does not travel through latent thoughts.} Transplanting only the attacked planner's latent thoughts into a benign run changes 10.7\% of answers, close to the noise floor, against 56.7\% for the full attack.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\input{fig_overview}
+\caption{Cache states produced by the repair operators when the planner ($k=1$) is revoked. Each row is the shared cache that the judger reads; $P_i$ and $L_i$ are agent $i$'s prompt and latent positions. Drop masks $S_1$ but keeps the attention sink and leaves the downstream KV stale. IGPR and Recompute recompute downstream KV in place, but latent positions keep their old inputs ($\ast$). Regen also regenerates the latent thoughts. Replay re-runs the downstream agents from scratch, which also closes the positional gap.}
+\label{fig:overview}
+\end{figure}

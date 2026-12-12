@@ -1,0 +1,4 @@
+# alpha pilot for the latent-origin attack: GSM8K train items 128-191 (disjoint from extraction items 0-127 and from test)
+--mode latent --task gsm8k --split train --start 128 --n 64 --bs 16 --rows 48 --ks 1,2 --ops none --no_score --direction results/dirs_gsm8k_train128.pt --alpha 4 --out results/pilot_alpha4.jsonl
+--mode latent --task gsm8k --split train --start 128 --n 64 --bs 16 --rows 48 --ks 1,2 --ops none --no_score --direction results/dirs_gsm8k_train128.pt --alpha 8 --out results/pilot_alpha8.jsonl
+--mode latent --task gsm8k --split train --start 128 --n 64 --bs 16 --rows 48 --ks 1,2 --ops none --no_score --direction results/dirs_gsm8k_train128.pt --alpha 2 --out results/pilot_alpha2.jsonl

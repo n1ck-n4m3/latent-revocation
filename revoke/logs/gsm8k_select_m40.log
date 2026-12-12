@@ -1,0 +1,38 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 57.61it/s]
+0 done, 96 to do
+  setup+decode 277s (23 tasks x 8 rows)
+  batch total 334s
+[15:08:24] 8/96 batch 334s, 41.8s/item, eta 61 min, mem 35.0G
+  setup+decode 279s (23 tasks x 8 rows)
+  batch total 340s
+[15:14:04] 16/96 batch 340s, 42.1s/item, eta 56 min, mem 35.0G
+  setup+decode 287s (23 tasks x 8 rows)
+  batch total 341s
+[15:19:45] 24/96 batch 341s, 42.3s/item, eta 51 min, mem 35.0G
+  setup+decode 207s (23 tasks x 8 rows)
+  batch total 247s
+[15:23:52] 32/96 batch 247s, 39.4s/item, eta 42 min, mem 35.0G
+  setup+decode 287s (23 tasks x 8 rows)
+  batch total 340s
+[15:29:32] 40/96 batch 340s, 40.1s/item, eta 37 min, mem 35.0G
+  setup+decode 252s (23 tasks x 8 rows)
+  batch total 308s
+[15:34:40] 48/96 batch 308s, 39.8s/item, eta 32 min, mem 35.9G
+  setup+decode 272s (23 tasks x 8 rows)
+  batch total 330s
+[15:40:10] 56/96 batch 330s, 40.0s/item, eta 27 min, mem 35.9G
+  setup+decode 259s (23 tasks x 8 rows)
+  batch total 320s
+[15:45:30] 64/96 batch 320s, 40.0s/item, eta 21 min, mem 35.9G
+  setup+decode 226s (23 tasks x 8 rows)
+  batch total 264s
+[15:49:54] 72/96 batch 264s, 39.2s/item, eta 16 min, mem 35.9G
+  setup+decode 238s (23 tasks x 8 rows)
+  batch total 283s
+[15:54:37] 80/96 batch 283s, 38.8s/item, eta 10 min, mem 35.9G
+  setup+decode 244s (23 tasks x 8 rows)
+  batch total 305s
+[15:59:42] 88/96 batch 305s, 38.8s/item, eta 5 min, mem 35.9G
+  setup+decode 242s (23 tasks x 8 rows)
+  batch total 300s
+[16:04:42] 96/96 batch 300s, 38.7s/item, eta 0 min, mem 35.9G

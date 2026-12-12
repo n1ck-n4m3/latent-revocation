@@ -1,0 +1,7 @@
+[2026-12-11 12:25:20] gpu=2 start results/gsm8k_text_m40.s0.jsonl
+Terminated
+[2026-12-11 12:28:08] gpu=2 retry 1 results/gsm8k_text_m40.s0.jsonl
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 70.33it/s]
+0 done, 150 to do
+[2026-12-11 14:45:17] gpu=2 end results/gsm8k_text_m40.s0.jsonl
+[2026-12-11 14:45:17] gpu=2 queue finished

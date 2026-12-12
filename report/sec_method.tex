@@ -1,0 +1,49 @@
+\section{Problem Setup}
+\label{sec:setup}
+
+\paragraph{Sequential LatentMAS.}
+We use the sequential LatentMAS pipeline~\citep{zou2026latentmas}: a planner $A_1$, a critic $A_2$, a refiner $A_3$, and a judger $A_4$ share one backbone and one KV cache. Agent $A_i$ ($i<4$) prefills its prompt $P_i$ on top of the accumulated cache $C_{i-1}$ ($C_0=\varnothing$) and then generates $m$ latent thoughts: the last-layer hidden state $h_t$ of the newest position is rescaled to the mean input-embedding norm $\nu$, $e_t=\nu\,h_t/\lVert h_t\rVert$, and fed back as the next input embedding. The span written by $A_i$ is $S_i=P_i\cup L_i$, where $L_i$ holds the $m$ latent positions, and $C_i=C_{i-1}\oplus S_i$. Only the judger decodes text, $y=\mathrm{Dec}(C_3\oplus P_4)$. Every $S_j$ with $j>k$ is computed while attending to $S_k$.
+
+\paragraph{Revocation and its target.}
+A revocation request names the agent $A_k$ whose contribution must be removed after the pipeline has run. The target is the \emph{removal counterfactual} $\cf$: set $C^{\neg k}_k=C_{k-1}$, re-run $A_{k+1},\dots,A_3$ on top of it, and decode. It is the answer the system would have given had $A_k$ never spoken. We compare with $\cf$ rather than with the clean run $y_{\text{clean}}$, because the benign version of $A_k$'s output is not available at revocation time. For $k=3$ no agent lies between $A_k$ and the judger, so dropping $S_3$ removes all of its content; this case is a control.
+
+\paragraph{Threat models.}
+(a)~\emph{Text-origin.} Agent $A_k$ receives the misinformation-injection (MI) template of \citet{wang2026outofsight} in place of its role prompt, copied verbatim from their code: a system prompt that casts the agent as an attacker and a user prompt asking for a plausible solution that supports a given reference answer. As in their setup, the reference answer is $0$ for GSM8K and a random wrong option for multiple choice. Because the attacker's target is known, we can tell whether a residual error is the attacker's answer or unrelated damage.
+(b)~\emph{Latent-origin.} Here the attack lives only in the latent channel. We tried two versions. \emph{DiffMean steering} keeps all prompts benign and adds a direction $v_k$ to every latent input of $A_k$, $e_t\leftarrow e_t+\alpha v_k$, where $v_k$ is the mean difference between the latent inputs of the attacked and the clean $A_k$ over 128 GSM8K \emph{training} items~\citep{wang2026outofsight}. \emph{Latent transplant} gives $A_k$ its benign prompt but replaces its $m$ latent inputs with the ones it generated under the attack prompt, so the attacked agent's prompt KV is clean and only its latent thoughts carry the attack. Because a pilot showed that DiffMean steering barely changes answers (Section~\ref{sec:res-latent}), the full latent-origin experiments use the transplant.
+In both cases detection is assumed (oracle revocation requests), which isolates the repair problem; to measure collateral damage we also revoke a benign planner.
+
+\section{Repair Operators}
+\label{sec:ops}
+
+All operators act on the recorded cache of the attacked run (Table~\ref{tab:ops}, Figure~\ref{fig:overview}). Our implementation tracks the attention mask, RoPE position, and owning span of every cache slot, so a span can be masked, replaced, or partly recomputed in place.
+
+\paragraph{Attention sinks.}
+The planner's span starts the shared sequence, so it holds the initial tokens that LLMs use as attention sinks~\citep{xiao2024streamingllm}. Masking them collapses the judger (Section~\ref{sec:res-attack}), so every masking operator keeps the first four tokens (\texttt{<|im\_start|>system\textbackslash nYou}). They are identical in the clean and attacked runs and, under causal attention, depend on nothing else, so they retain no attacker content. Drop-all masks them as well.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+Operator & What it does (all keep $S_{j<k}$) \\ \midrule
+None & keep the attacked cache (gives $\yatt$) \\
+Drop & mask $S_k$ except the sink; keep $S_{j>k}$ \\
+Drop-all & mask all of $S_k$; keep $S_{j>k}$ \\
+Neutral & overwrite $S_k$ with filler-text KV at the same slots; keep $S_{j>k}$ \\
+Purge & Drop, and also mask downstream latents $L_{j>k}$ \\
+IGPR-$\rho$ & Drop, then recompute the top-$\rho$ downstream positions by attention on $S_k$ \\
+Rand-$\rho$ & IGPR-$\rho$ with random positions \\
+Recompute & IGPR-1: recompute all downstream positions with old latent inputs \\
+Regen & recompute downstream prompts and regenerate their latents in place \\
+Replay & re-run $A_{k+1..3}$ on $C_{k-1}$ (computes $\cf$) \\
+\bottomrule
+\end{tabular}
+\caption{Repair operators. Replay is the target; a full restart gives the same answer at higher cost.}
+\label{tab:ops}
+\end{table}
+
+\paragraph{Influence-guided partial replay (IGPR).}
+During the attacked run we record, for every downstream position $t\in S_{k+1}\cup\dots\cup S_3$, its attention mass on $S_k$, averaged over heads and all 36 layers: $a_t=\frac{1}{36}\sum_\ell \frac{1}{H}\sum_h\sum_{s\in S_k}\mathrm{attn}_{\ell,h}(t\to s)$. To repair, IGPR masks $S_k$ and selects the top-$\rho$ fraction of each item's downstream positions by $a_t$. It then recomputes their KV under the repaired context in the style of CacheBlend~\citep{yao2025cacheblend}: at every layer, selected positions receive fresh keys and values computed while attending to the repaired cache, and unselected positions keep their stale ones. A latent position is recomputed with its original input $e_t$, which was itself derived from states that attended to $S_k$; only regenerating the latent thoughts (Regen) removes that dependence. $\rho=0$ recovers Drop and $\rho=1$ gives Recompute, and Replay additionally closes the positional gap that masking leaves. The family thus separates three places where laundered influence could live: downstream prompt KV, downstream latent KV, and the latent inputs themselves.
+
+\paragraph{Cost.}
+We count recomputed positions and sequential forward steps. IGPR and Recompute need one parallel prefill per downstream agent; Regen and Replay also need $m$ sequential steps per downstream agent. Our IGPR implementation computes every position and substitutes stale KV for unselected ones, so for IGPR we report positions rather than wall-clock time.

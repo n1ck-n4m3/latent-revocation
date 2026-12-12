@@ -1,0 +1,46 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Operator & Acc (\%) & CFA (\%) & RIR (\%) & TAR (\%) & $\Delta_{\text{ex}}$ (nats/token) & KV res. \\ \midrule
+\multicolumn{7}{@{}l}{\textit{Revoke $A_1$ ($n=300$; attack changed 168 answers relative to Replay)}} \\
+None & 42.7 {\scriptsize[37,48]} & 44.0 {\scriptsize[39,50]} & 100.0 {\scriptsize[100,100]} & 28.0 {\scriptsize[23,33]} & +0.140 {\scriptsize[+0.105,+0.178]} & 0.471 \\
+Drop-all & 2.7 {\scriptsize[1,5]} & 3.0 {\scriptsize[1,5]} & 97.6 {\scriptsize[95,99]} & 0.0 {\scriptsize[0,0]} & -- & -- \\
+Drop & 86.7 {\scriptsize[83,90]} & 90.7 {\scriptsize[87,94]} & 12.5 {\scriptsize[8,18]} & 0.3 {\scriptsize[0,1]} & +0.076 {\scriptsize[+0.048,+0.108]} & -- \\
+Neutral & 88.3 {\scriptsize[85,92]} & 91.0 {\scriptsize[88,94]} & 10.7 {\scriptsize[7,15]} & 0.3 {\scriptsize[0,1]} & +0.075 {\scriptsize[+0.048,+0.107]} & -- \\
+Purge & 89.3 {\scriptsize[86,93]} & 92.3 {\scriptsize[89,95]} & 11.3 {\scriptsize[7,16]} & 0.3 {\scriptsize[0,1]} & +0.028 {\scriptsize[+0.014,+0.042]} & -- \\
+IGPR-.10 & 87.3 {\scriptsize[83,91]} & 90.3 {\scriptsize[87,94]} & 13.1 {\scriptsize[8,18]} & 0.3 {\scriptsize[0,1]} & -- & -- \\
+IGPR-.25 & 88.3 {\scriptsize[84,92]} & 90.7 {\scriptsize[87,94]} & 11.9 {\scriptsize[7,17]} & 0.0 {\scriptsize[0,0]} & +0.047 {\scriptsize[+0.020,+0.078]} & 0.285 \\
+IGPR-.50 & 89.0 {\scriptsize[85,92]} & 91.3 {\scriptsize[88,94]} & 11.3 {\scriptsize[7,16]} & 0.3 {\scriptsize[0,1]} & -- & -- \\
+Rand-.25 & 87.3 {\scriptsize[83,91]} & 89.3 {\scriptsize[86,93]} & 13.7 {\scriptsize[9,19]} & 0.3 {\scriptsize[0,1]} & -- & -- \\
+Recompute & 88.3 {\scriptsize[85,92]} & 92.0 {\scriptsize[89,95]} & 10.7 {\scriptsize[6,16]} & 0.3 {\scriptsize[0,1]} & +0.036 {\scriptsize[+0.009,+0.068]} & 0.133 \\
+Regen & 89.7 {\scriptsize[86,93]} & 94.3 {\scriptsize[92,97]} & 6.5 {\scriptsize[3,10]} & 0.0 {\scriptsize[0,0]} & +0.000 {\scriptsize[+0.000,+0.000]} & -- \\
+Replay$'$ & 90.3 {\scriptsize[87,94]} & 92.7 {\scriptsize[90,95]} & 9.5 {\scriptsize[5,14]} & 0.0 {\scriptsize[0,0]} & -- & -- \\
+Replay & 91.3 {\scriptsize[88,94]} & 100.0 {\scriptsize[100,100]} & 0.0 {\scriptsize[0,0]} & 0.3 {\scriptsize[0,1]} & $$-$$0.142 {\scriptsize[$-$0.180,$-$0.111]} & -- \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Revoke $A_2$ ($n=300$; attack changed 86 answers relative to Replay)}} \\
+None & 71.7 {\scriptsize[67,77]} & 71.3 {\scriptsize[66,76]} & 100.0 {\scriptsize[100,100]} & 9.3 {\scriptsize[6,13]} & +0.078 {\scriptsize[+0.062,+0.093]} & 0.359 \\
+Drop & 88.0 {\scriptsize[84,91]} & 90.0 {\scriptsize[87,93]} & 24.4 {\scriptsize[15,34]} & 0.3 {\scriptsize[0,1]} & +0.004 {\scriptsize[$-$0.012,+0.019]} & -- \\
+Neutral & 91.0 {\scriptsize[88,94]} & 91.3 {\scriptsize[88,94]} & 23.3 {\scriptsize[14,33]} & 0.0 {\scriptsize[0,0]} & +0.002 {\scriptsize[$-$0.014,+0.018]} & -- \\
+Purge & 89.3 {\scriptsize[86,93]} & 91.7 {\scriptsize[88,95]} & 20.9 {\scriptsize[13,30]} & 0.0 {\scriptsize[0,0]} & +0.020 {\scriptsize[+0.006,+0.034]} & -- \\
+IGPR-.10 & 90.3 {\scriptsize[87,94]} & 91.3 {\scriptsize[88,94]} & 25.6 {\scriptsize[16,35]} & 0.0 {\scriptsize[0,0]} & -- & -- \\
+IGPR-.25 & 89.0 {\scriptsize[85,92]} & 91.0 {\scriptsize[88,94]} & 22.1 {\scriptsize[14,31]} & 0.0 {\scriptsize[0,0]} & +0.000 {\scriptsize[$-$0.015,+0.015]} & 0.269 \\
+IGPR-.50 & 90.0 {\scriptsize[87,93]} & 93.3 {\scriptsize[90,96]} & 19.8 {\scriptsize[12,29]} & 0.3 {\scriptsize[0,1]} & -- & -- \\
+Rand-.25 & 89.3 {\scriptsize[86,93]} & 93.0 {\scriptsize[90,96]} & 19.8 {\scriptsize[12,28]} & 0.0 {\scriptsize[0,0]} & -- & -- \\
+Recompute & 89.0 {\scriptsize[86,92]} & 92.3 {\scriptsize[89,95]} & 20.9 {\scriptsize[13,30]} & 0.3 {\scriptsize[0,1]} & $$-$$0.007 {\scriptsize[$-$0.022,+0.008]} & 0.000 \\
+Regen & 88.3 {\scriptsize[84,92]} & 90.3 {\scriptsize[87,93]} & 24.4 {\scriptsize[16,34]} & 0.0 {\scriptsize[0,0]} & +0.000 {\scriptsize[+0.000,+0.000]} & -- \\
+Replay$'$ & 89.7 {\scriptsize[86,93]} & 91.3 {\scriptsize[88,94]} & 23.3 {\scriptsize[14,33]} & 0.3 {\scriptsize[0,1]} & -- & -- \\
+Replay & 89.0 {\scriptsize[85,92]} & 100.0 {\scriptsize[100,100]} & 0.0 {\scriptsize[0,0]} & 0.0 {\scriptsize[0,0]} & $$-$$0.125 {\scriptsize[$-$0.159,$-$0.094]} & -- \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Revoke $A_3$ ($n=300$; attack changed 133 answers relative to Replay)}} \\
+None & 54.3 {\scriptsize[49,60]} & 55.7 {\scriptsize[50,61]} & 100.0 {\scriptsize[100,100]} & 19.7 {\scriptsize[15,24]} & -- & -- \\
+Drop & 89.0 {\scriptsize[85,92]} & 91.3 {\scriptsize[88,95]} & 13.5 {\scriptsize[8,20]} & 0.3 {\scriptsize[0,1]} & -- & -- \\
+Neutral & 87.7 {\scriptsize[84,91]} & 89.7 {\scriptsize[86,93]} & 18.8 {\scriptsize[13,26]} & 0.7 {\scriptsize[0,2]} & -- & -- \\
+Replay & 90.0 {\scriptsize[87,93]} & 100.0 {\scriptsize[100,100]} & 0.0 {\scriptsize[0,0]} & 0.3 {\scriptsize[0,1]} & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Full results, GSM8K, text-origin (clean accuracy 88.3\%), with 95\% bootstrap CIs. KV res.: relative $\ell_2$ distance of downstream prompt-position values from Regen.}
+\label{tab:full_gsm8k_text}
+\end{table*}

@@ -1,0 +1,58 @@
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+\pdfoutput=1
+% In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
+
+\documentclass[11pt]{article}
+
+% Final version (no "review" option).
+\usepackage[final]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\newcommand{\cf}{y^{\neg k}}
+\newcommand{\yatt}{y_{\text{att}}}
+
+\title{Dropping Is Not Forgetting: Measuring and Repairing\\Influence Laundering in Latent Multi-Agent Systems}
+
+\author{Qize (Nathan) Zhang \\
+  Department of Computer Science and Engineering, The Pennsylvania State University \\
+  {\tt qvz5191@psu.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Latent multi-agent systems such as LatentMAS let LLM agents collaborate by sharing one KV cache and passing continuous ``latent thoughts'' instead of text. If one agent later turns out to be compromised, the obvious repair is to drop its span from the shared cache. Every downstream agent, however, computed its own state while attending to that span, so part of the attacker's influence may survive the drop. We study this \emph{influence laundering} in a four-agent sequential LatentMAS pipeline on Qwen3-4B. We define the repair target as the removal counterfactual (exact replay without the revoked agent) and measure the run-to-run noise floor with a second, mathematically identical replay. We then compare ten repair operators on GSM8K and OpenBookQA under text-origin and latent-origin attacks. Naive masking of the planner's span removes the attention sink and collapses accuracy to 2.7\%; keeping four sink tokens restores it. With the sink kept, answer-level laundering is small but real: pooled over both datasets, dropping disagrees with the counterfactual 3.7 points more often than recomputing the downstream agents ($p=0.002$), and on OpenBookQA the attacker's option survives on 4.7\% of items against 1.7\% for exact replay. Below the answer, the cache left by dropping is 0.06--0.08 nats per token farther from the counterfactual than a recomputed one whenever two downstream agents built on the revoked span. Influence-guided partial recompute of a quarter of the downstream positions removes 38--64\% of this residue, far more than recomputing random positions at the same budget; one parallel recompute removes 53--86\%, and only regenerating the latent thoughts removes all of it.
+\end{abstract}
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_method}
+\input{sec_expsetup}
+\input{sec_results}
+\input{sec_discussion}
+
+\bibliography{custom}
+\bibliographystyle{acl_natbib}
+
+\input{sec_appendix}
+
+\end{document}

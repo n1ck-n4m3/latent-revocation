@@ -1,0 +1,5 @@
+[2026-12-11 14:33:23] gpu=3 start results/obqa_text_m40.s1.jsonl
+[2026-12-11 16:35:07] gpu=3 end results/obqa_text_m40.s1.jsonl
+[2026-12-11 16:35:07] gpu=3 start results/gsm8k_transplant_m40.s1.jsonl
+[2026-12-11 17:42:08] gpu=3 end results/gsm8k_transplant_m40.s1.jsonl
+[2026-12-11 17:42:08] gpu=3 queue finished

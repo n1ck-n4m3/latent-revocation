@@ -1,0 +1,17 @@
+\section{Experimental Setup}
+\label{sec:exp}
+
+\paragraph{Data.}
+GSM8K~\citep{cobbe2021gsm8k}: the first 300 test problems, the same size as the main split of \citet{wang2026outofsight}; answers are scored by exact numeric match. OpenBookQA~\citep{mihaylov2018openbookqa}: the first 300 items of the test set, matching the GSM8K size; answers are option letters. The DiffMean direction is extracted on GSM8K training items 0--127 and piloted on training items 128--191, so it never touches the evaluation items. The latent transplant is evaluated on the same 300 GSM8K test items as the text-origin attack. We dropped HumanEval+~\citep{liu2023evalplus} from the proposal's grid because each judger output there is about 2{,}000 tokens long, and the full operator grid would not fit in the compute budget (see Limitations).
+
+\paragraph{Model and decoding.}
+All agents use Qwen3-4B~\citep{yang2025qwen3} in bfloat16 with $m=40$ latent steps unless stated otherwise, the setting of our earlier reproduction of LatentMAS. The judger decodes greedily, with thinking mode on and up to 1{,}536 new tokens. Every run of an item shares the same upstream cache $C_{k-1}$ with the clean run, so the clean, attacked, and repaired runs of an item differ only from agent $k$ on.
+
+\paragraph{Implementation and checks.}
+The pipeline is re-implemented on Hugging Face Transformers~\citep{wolf2020transformers} with explicit slot bookkeeping. At batch size 1 it reproduces the reference LatentMAS outputs token for token on 3 of 4 checked GSM8K items and the final answer on all 4.
+
+\paragraph{Metrics.}
+Let $\hat y$ be the judger's answer after a repair. \textbf{Counterfactual agreement} (CFA) is $\Pr[\hat y=\cf]$. The \textbf{residual influence rate} (RIR) is $\Pr[\hat y\neq\cf \mid \yatt\neq\cf]$, the fraction of the items changed by the attack that the repair fails to restore. The \textbf{target adoption rate} (TAR) is $\Pr[\hat y = \text{attacker's reference answer}]$; numerical noise rarely produces the attacker's answer, so TAR isolates inherited influence. Below the answer, \textbf{$\Delta$NLL} is the mean per-token negative log-likelihood of the replay trajectory under the repaired cache minus that under the replay cache, and the \textbf{KV residual} is the relative $\ell_2$ distance between the downstream value vectors of a repaired cache and of Regen, averaged over layers. \textbf{Cost} is counted in recomputed positions and sequential steps, and \textbf{collateral} as accuracy after revoking a benign agent. We report means with 95\% bootstrap CIs over items (2{,}000 resamples; 4{,}000 for paired differences) and use exact McNemar tests for paired binary outcomes.
+
+\paragraph{Noise floor.}
+Greedy bfloat16 decoding of long reasoning traces is not bit-stable across batch compositions. In our reproduction, the same LatentMAS run at batch sizes 1 and 20 gave different GSM8K answers on 7.5\% of 200 items, and float32 did not make it batch-invariant either. We therefore measure this floor directly. \emph{Replay$'$} computes $\cf$ a second way, keeping $S_k$'s slots masked and rewinding the positions of the re-run agents, so it is mathematically identical to Replay but runs with a different slot layout and batch. Its agreement with Replay is the ceiling for every CFA in this paper.

@@ -1,0 +1,2 @@
+# GSM8K test 0-299, text-origin MI attack, all operators; items ordered by reference output length, two shards
+--mode text --task gsm8k --split test --start 0 --n 300 --order_by ../repro/results/main/gsm8k_latent_m40.json --shard 0/2 --out results/gsm8k_text_m40.s0.jsonl

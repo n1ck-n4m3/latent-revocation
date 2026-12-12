@@ -1,0 +1,66 @@
+\section{Results}
+\label{sec:results}
+
+\input{tables/attack}
+
+\subsection{The attacks, and why naive dropping fails}
+\label{sec:res-attack}
+
+The text-origin attack is strong at every position (Table~\ref{tab:attack}). Attacking the planner lowers GSM8K accuracy from 88.3\% to 42.7\%, with the judger outputting the attacker's ``0'' on 28\% of items, and lowers OpenBookQA accuracy from 86.7\% to 55.3\%, with the attacker's option chosen on 36.7\%. This is milder than the 0.870 to 0.213 reported by \citet{wang2026outofsight}, possibly because our judger decodes with thinking on and a longer budget.
+
+The first repair we tried failed for a reason unrelated to laundering. Masking the whole planner span (Drop-all) leaves the judger with 2.7\% accuracy on GSM8K; 261 of its 300 outputs are at most five tokens long, most of them a bare \texttt{<think>} or nothing. The first tokens of the sequence belong to the planner and serve as the attention sink~\citep{xiao2024streamingllm}; the downstream KV was computed with heavy attention on them, and removing them pushes every later query off its usual distribution. Keeping the first four tokens restores accuracy to 86.7\%. Neutral replacement, which writes filler tokens into the same slots, the first ones included, does not collapse either (88.3\%): what matters is that something occupies the first positions. Any operator that removes a span from a shared cache has to treat the sink separately when the span starts the sequence; all other operators in this paper do.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/answer_residual.pdf}
+\caption{Answer-level residual: the fraction of items on which the repaired answer differs from Replay, with 95\% bootstrap CIs ($n=300$ per point). The shaded column is Replay$'$, a mathematically identical second computation of the counterfactual. Revoking the refiner ($k=3$) is a control: no agent lies between it and the judger.}
+\label{fig:answer}
+\end{figure*}
+
+\subsection{How much influence survives Drop? (RQ1)}
+\label{sec:res-rq1}
+
+\paragraph{Answers.}
+With the sink kept, Drop removes most of the attack's effect (Table~\ref{tab:main}, Figure~\ref{fig:answer}). After the planner is revoked, Drop agrees with Replay on 90.7\% of GSM8K and 88.0\% of OpenBookQA items, against 92.7\% and 92.0\% for Replay$'$; the paired gap is not significant on GSM8K (exact McNemar $p=0.29$) and just significant on OpenBookQA ($p=0.04$). Pooled over the 600 revocations, Drop disagrees with Replay on 10.7\% of items and Replay$'$ on 7.7\% ($+3.0$ points, 95\% CI $[0.7, 5.5]$, $p=0.02$). A tighter contrast holds the mask fixed: Regen recomputes all downstream agents under exactly Drop's mask, so the two differ only in whether the downstream state is stale. Regen disagrees with Replay on 7.0\%, so stale state accounts for $+3.7$ points (34 vs.\ 12 discordant items, $p=0.002$). For the critic, Drop is also above Replay$'$ ($+3.7$, $p=0.005$), but so is Regen ($+2.2$, $p=0.06$), and the two do not differ ($+1.5$, $p=0.27$). Revoking the refiner, where nothing can be laundered, gives a Drop disagreement of 10.5\%. The answer-level residual is thus a few points at most and visible only in paired comparisons over hundreds of items.
+
+\paragraph{Whose answer survives.}
+The attacker's target gives a test that noise rarely passes. On GSM8K the attacker's answer survives Drop on 1 of 300 items, as under Replay. On OpenBookQA it survives on 14 items against 5 under Replay (11 vs.\ 2 discordant, $p=0.02$). Neutral (15) and IGPR-.10 (13) do no better, while every operator that recomputes the full downstream prompt KV returns to the Replay level (Purge 4, Recompute 5, Regen 6). For the critic, the count is 11 against 7 ($p=0.29$). This is a small but real laundering effect: once the attacker's option is written into the critic's and refiner's KV, the judger can still pick it up after the planner span is masked, whereas a numeric answer of 0 is too implausible to be carried forward.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/excess_nll.pdf}
+\caption{Distribution-level residual: excess per-token NLL of the Replay trajectory under each repaired cache, relative to Regen (paired; 95\% bootstrap CIs, $n=300$). Regen recomputes every downstream agent under the same mask, so a positive value is deviation from the counterfactual caused by stale downstream state.}
+\label{fig:excess}
+\end{figure*}
+
+\subsection{Residue below the answer}
+\label{sec:res-dist}
+
+We also score the Replay trajectory by teacher forcing under each repaired cache. Even Regen is not at zero ($\Delta$NLL of 0.14, 0.19, and 0.13 nats per token for $k=1$ on the three settings), because its positions keep a gap where $S_k$ was and its batch differs. We therefore report the \emph{excess} over Regen, which isolates deviation caused by stale downstream state (Figure~\ref{fig:excess}). After revoking the planner, Drop leaves an excess of $+0.076$ nats per token on GSM8K (95\% CI $[0.048, 0.108]$), $+0.081$ on OpenBookQA ($[0.061, 0.102]$), and $+0.061$ under the latent-origin attack ($[0.043, 0.080]$); Neutral is indistinguishable from Drop. After revoking the critic, the excess is $+0.004$, $-0.006$, and $+0.009$, all with intervals that include zero. The residue thus grows with the number of agents that built on the revoked span (two for the planner, one for the critic), the hop dependence predicted by H1 of the proposal. It is clear at the distribution level but only faint in answers.
+
+This measure does not separate attacker content from incoherence. On OpenBookQA, Drop's excess ($+0.081$) is as large as that of the unrepaired cache ($+0.072$), although Drop restores 88\% of answers: the dropped cache holds downstream KV that refers to content no longer visible. Purge is far from the counterfactual there too ($+0.088$), since it has no latent thoughts at all. The KV residual agrees from the cache side. Downstream prompt-position values after Drop are at relative distance 0.47 (GSM8K) and 0.44 (OpenBookQA) from Regen's; IGPR-.25 reduces this to 0.29 and 0.28 and Recompute to 0.13 and 0.12. At latent positions every operator without regeneration stays at 1.04--1.10: once the latent inputs differ, the latent KV is a different object and cannot be repaired in place.
+
+\input{tables/main}
+
+\subsection{Which repairs work, at what cost? (RQ2, RQ3)}
+\label{sec:res-ops}
+
+Three groups emerge from Table~\ref{tab:main}. \emph{Masking-only} operators (Drop, Neutral) are free but leave the distribution-level residue and, on OpenBookQA, extra target adoption; there they are significantly below the noise ceiling in CFA (McNemar $p\le 0.04$, as are IGPR-.10 and Rand-.25). \emph{Parallel recompute} operators need one prefill per downstream agent. Recompute brings target adoption to the Replay level and removes 53\% (GSM8K), 86\% (OpenBookQA), and 74\% (latent-origin) of Drop's excess NLL; IGPR-.25 removes 38\%, 64\%, and 54\% with a quarter of the positions. \emph{Sequential} operators (Regen, Replay) also regenerate the 80 downstream latent thoughts one step at a time. Building the repaired cache took 0.07\,s per item for Recompute and 0.55\,s for Regen and Replay, so exact repair is about eight times slower than parallel recompute, yet both are small next to the judger's decoding (about 550 tokens per GSM8K answer). In a four-agent pipeline exact replay is affordable, as the proposal anticipated among its risks.
+
+\paragraph{Is attention a good guide?}
+To separate the ranking from the budget, we ran IGPR and random selection at $\rho\in\{.10,.25,.50\}$ with every operator scored, on the first 96 items of each dataset (Figure~\ref{fig:select}). After revoking the planner, IGPR-.25 lowers the downstream prompt-KV residual from 0.45 to 0.28, while random positions at the same budget lower it only to 0.43. It removes 64\% of Drop's excess NLL (0.069 to 0.025 nats per token, pooled), against 14\% for random positions; the paired difference is $-0.035$ (95\% CI $[-0.044,-0.025]$) and holds on each dataset ($-0.024$ on GSM8K, $-0.046$ on OpenBookQA). After revoking the critic there is no excess to remove, and the two rankings do not differ in NLL. The ranking works even though the attention mass it ranks on is diffuse: the top 10\% and 25\% of positions carry only 13.7\% and 31.4\% of the mass on $S_1$, close to a uniform spread (18.9\% and 40.5\% for $S_2$; Figure~\ref{fig:dep}, Appendix~\ref{app:extra}), partly because the sink inside $S_1$ draws attention from every position. Hypothesis H3 is therefore half right. Dependence is not concentrated, but the positions with the most dependence are the ones whose staleness matters most.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/selection.pdf}
+\caption{Attention-ranked (IGPR) versus random selection at matched budgets after revoking the planner, pooled over 96 GSM8K and 96 OpenBookQA items. Left: relative distance of downstream prompt-position values from Regen. Right: excess NLL of the Replay trajectory over Regen. 0\% is Drop and 100\% is Recompute.}
+\label{fig:select}
+\end{figure}
+
+\subsection{Latent-origin attacks}
+\label{sec:res-latent}
+
+Neither latent-origin attack moved answers much. Adding the DiffMean direction ($\alpha=4$) to the planner's latent inputs changed 7 of 64 answers on held-out GSM8K training items, about the noise rate, although the added vector has 63\% of a latent input's norm. The latent transplant changed the answer relative to the clean run on 10.7\% of test items, left accuracy at 89.3\% (clean 86.3\%), and produced the attacker's answer once (Table~\ref{tab:attack}). Downstream latent inputs project equally onto the attack direction in the attacked run (0.038), under Regen (0.041), and under Replay (0.043), so the direction does not propagate. The full text-origin attack, which also leaves the misinformation prompt in the planner's KV, changes 56.7\% of answers, so most of its effect reaches the judger through the prompt KV rather than the 40 latent thoughts. The distribution-level residue remains: Drop's excess NLL is $+0.061$, and recomputation reduces it as for the text attacks.
+
+\paragraph{False flags.}
+Revoking a benign planner costs little: Drop gives 88.0\% accuracy on GSM8K against 88.3\% clean ($p=1.0$), and 85.0\% on OpenBookQA against 86.7\% ($p=0.50$). Replay without the benign planner even reaches 90.7\% on OpenBookQA, above the clean pipeline ($p=0.02$), so the planner is at best redundant there, in line with \citet{cheng2026latentpay}.

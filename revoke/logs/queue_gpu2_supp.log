@@ -1,0 +1,3 @@
+[2026-12-12 15:02:29] gpu=2 start results/gsm8k_select_m40.jsonl
+[2026-12-12 16:04:43] gpu=2 end results/gsm8k_select_m40.jsonl
+[2026-12-12 16:04:43] gpu=2 queue finished
