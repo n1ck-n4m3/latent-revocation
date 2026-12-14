@@ -1,8 +1,7 @@
 """Figures for the report. Reads analysis/<tag>/metrics.json (analyze.py), analysis/stats.json
 (stats.py) and raw JSONL. Writes PDFs into ../report/figures/.
 
-Color encodes one variable per figure, in the validated categorical order (blue, orange, aqua);
-text stays in grays. Every multi-series figure has a legend.
+Colors: blue / orange / aqua mark the revoked agent (k = 1 / 2 / 3), or IGPR / random selection.
 """
 import json
 import os

@@ -1,4 +1,4 @@
-"""Metrics, tables and figures for the revocation experiments.
+"""Per-operator metrics for the revocation experiments.
 
 Usage: python analyze.py <results.jsonl> [<results.jsonl> ...] --name <tag>
 Writes analysis/<tag>/metrics.json and prints a summary.

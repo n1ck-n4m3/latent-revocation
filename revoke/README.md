@@ -39,7 +39,7 @@ python gen_tables.py
 
 To regenerate the runs themselves, set `ENV_SCRIPT` to a script that exports `ENV` (a Python
 environment) and run, for example, `bash jobs/queue.sh 0 jobs/gpu2_main.txt`. GSM8K jobs order
-items by the output length of a reference LatentMAS run (`--order_by`), which is included under
+items by the output length of a reference LatentMAS run (`--order_by`); the per-item lengths are in
 `../repro/results/main/`. The α = 8 and α = 2 lines in `jobs/gpu2_pilot.txt` were not run; the
 DiffMean pilot reported in the paper is the α = 4 line.
 

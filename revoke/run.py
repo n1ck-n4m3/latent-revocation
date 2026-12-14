@@ -2,7 +2,8 @@
 
 Modes
   text     text-origin attack (Wang et al. MI template on agent k), all repair operators
-  latent   latent-origin attack (DiffMean direction added to agent k's latent thoughts)
+  latent   latent-origin attack: DiffMean direction added to agent k's latent inputs, or
+           (--latent_kind transplant) latent thoughts taken from the attacked run
   extract  extract DiffMean attack directions on a disjoint split (no decoding)
 
 Every item is run clean, then once per compromised agent k. Upstream cache C_{k-1} is shared

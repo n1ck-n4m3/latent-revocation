@@ -44,7 +44,7 @@ identical runs), so every comparison is made against a second, mathematically id
 | `revoke/results/` | per-item records of every run as gzipped JSONL: judger outputs, extracted answers, costs, teacher-forced NLL, KV residuals, attention dependence, for every operator and revoked agent |
 | `revoke/analysis/` | computed metrics (`metrics.json` per setting, `stats.json`, `selection.json`) |
 | `revoke/jobs/`, `revoke/logs/` | exact job lists and run logs |
-| `repro/results/main/` | reference LatentMAS run used to order GSM8K items by output length |
+| `repro/results/main/` | per-item output lengths of a reference LatentMAS run, used to order GSM8K items |
 | `report/` | LaTeX source, figures, tables, and the compiled PDF |
 
 ## Reproducing
